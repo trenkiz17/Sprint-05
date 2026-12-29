@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="row">
-    <!-- Formularço de envio de Pergunta -->
+    <!-- Formulário de envio de Pergunta -->
     <div class="col-md-5 mb-4">
         <div class="card shadow-sm p-3">
             <h4 class="fw-bold mb-3">💬 Faça sua Pergunta</h4>
@@ -61,12 +61,9 @@
             </div>
         @endforelse
 
-        <!-- TICKET #002: Renderização dos Botões de Paginação -->
-        @if(method_exists($perguntas, 'links'))
-            <div class="d-flex justify-content-center mt-4">
-                
-            </div>
-        @endif
+        <div class="mt-4">
+            {{ $perguntas->links('pagination::bootstrap-5') }}
+        </div>
     </div>
 </div>
 @endsection
