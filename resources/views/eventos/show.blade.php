@@ -3,19 +3,22 @@
 @section('title', $evento->titulo . ' — FalaQ')
 
 @section('content')
+<a class="text-light" href="{{ route('eventos.index') }}">← Eventos</a>
+<h1 class="my-4">{{ $evento->titulo }}</h1>
 <div class="row">
     <!-- Formulário de envio de Pergunta -->
     <div class="col-md-5 mb-4">
         <div class="card shadow-sm p-3">
-            <h4 class="fw-bold mb-3">💬 Faça sua Pergunta</h4>
+            <h4 class="fw-bold mb-3">Faça sua pergunta</h4>
+            @auth
             <form action="{{ route('eventos.perguntas.store', $evento->id) }}" method="POST">
                 @csrf
                 <div class="mb-3">
                     <label for="texto" class="form-label text-secondary">Texto da Pergunta</label>
 
-                    <textarea name="texto" id="texto" rows="4" 
+                    <textarea name="texto" id="texto" rows="4" required minlength="10" maxlength="255" 
                               class="form-control bg-dark text-white border-secondary @error('texto') is-invalid @enderror"
-                              placeholder="Digite sua dúvida ou comentário para o palestrante..."></textarea>
+                              placeholder="Digite sua dúvida ou comentário para o palestrante...">{{ old('texto') }}</textarea>
 
                     @error('texto')
                         <div class="invalid-feedback fw-bold">
@@ -25,22 +28,25 @@
                 </div>
                 <button type="submit" class="btn btn-primary w-100 fw-bold">Enviar Pergunta</button>
             </form>
+            @else
+                <a class="btn btn-primary" href="{{ route('login') }}">Entrar para perguntar</a>
+            @endauth
         </div>
     </div>
 
     <!-- Lista de Perguntas (TICKET #002) -->
     <div class="col-md-7">
         <div class="d-flex justify-content-between align-items-center mb-3">
-            <h4 class="fw-bold m-0">📋 Perguntas do Evento</h4>
-            <span class="text-secondary small">Total no Banco: {{ $evento->perguntas->count() }}</span>
+            <h4 class="fw-bold m-0">Perguntas</h4>
+            <span class="text-secondary small">{{ $perguntas->total() }} no total</span>
         </div>
 
         @forelse($perguntas as $pergunta)
-            <div class="card mb-3 shadow-sm border-start border-4 border-primary">
+            <div class="card mb-3 shadow-sm question">
                 <div class="card-body">
                     <p class="fs-5 mb-2 text-white">{{ $pergunta->texto }}</p>
                     <div class="d-flex justify-content-between align-items-center text-secondary small">
-                        <span>Status: <span class="badge bg-success">{{ $pergunta->status }}</span></span>
+                        <span>Status: <span class="badge text-bg-secondary">{{ $pergunta->status }}</span></span>
                         <span>{{ $pergunta->created_at->format('d/m/Y H:i') }}</span>
                     </div>
 

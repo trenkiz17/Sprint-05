@@ -13,7 +13,7 @@ class EventoController extends Controller
 {
     public function index()
     {
-        $eventos = Evento::all();
+        $eventos = Evento::withCount('perguntas')->latest('id')->get();
         return view('eventos.index', compact('eventos'));
     }
 

@@ -1,53 +1,24 @@
 @extends('layouts.app')
-
-@section('title', 'Criar Evento — FalaQ')
-
+@section('title', 'Criar evento — FalaQ')
 @section('content')
-<div class="row">
-    <!-- Formularço de envio de Pergunta -->
-    <div class="col-md-5 mb-4">
-        <div class="card shadow-sm p-3">
-            <h4 class="fw-bold mb-3">💬 Faça sua Pergunta</h4>
-            <form action="{{ route('eventos.store') }}" method="POST">
-                @csrf
-                <div class="mb-3">
-                    <label for="titulo" class="form-label text-secondary">Titulo do Evento</label>
-
-                    <input name="titulo" id="titulo" rows="4" 
-                              class="form-control bg-dark text-white border-secondary @error('titulo') is-invalid @enderror"></input>
-
-                    @error('titulo')
-                        <div class="invalid-feedback fw-bold">
-                            {{ $message }}
-                        </div>
-                    @enderror
-                </div>
-                <div class="mb-3">
-                    <label for="descricao" class="form-label text-secondary">Descrição do Evento</label>
-
-                    <input name="descricao" id="descricao" rows="4" 
-                              class="form-control bg-dark text-white border-secondary @error('descricao') is-invalid @enderror"></input>
-
-                    @error('descricao')
-                        <div class="invalid-feedback fw-bold">
-                            {{ $message }}
-                        </div>
-                    @enderror
-                </div>
-                <div class="mb-3">
-                    <label for="data_evento" class="form-label text-secondary">Data</label>
-
-                    <input name="data_evento" id="data_evento" rows="4"  type="date"
-                              class="form-control bg-dark text-white border-secondary @error('data_evento') is-invalid @enderror"></input>
-
-                    @error('data_evento')
-                        <div class="invalid-feedback fw-bold">
-                            {{ $message }}
-                        </div>
-                    @enderror
-                </div>
-                <button type="submit" class="btn btn-primary w-100 fw-bold">Criar Evento</button>
-            </form>
-        </div>
-    </div>
+<section class="form-shell">
+    <a class="text-light" href="{{ route('eventos.index') }}">← Eventos</a>
+    <h1 class="my-4">Criar evento</h1>
+    <form class="card card-body" action="{{ route('eventos.store') }}" method="POST">
+        @csrf
+        <label class="form-label" for="titulo">Título</label>
+        <input type="text" id="titulo" name="titulo" required class="form-control" value="{{ old('titulo') }}" maxlength="255">
+        @error('titulo') <p class="text-danger-emphasis">{{ $message }}</p> @enderror
+        <div class="mb-3"></div>
+        <label class="form-label" for="descricao">Descrição</label>
+        <textarea id="descricao" name="descricao" class="form-control" rows="4" required>{{ old('descricao') }}</textarea>
+        @error('descricao') <p class="text-danger-emphasis">{{ $message }}</p> @enderror
+        <div class="mb-3"></div>
+        <label class="form-label" for="data_evento">Data</label>
+        <input type="date" id="data_evento" name="data_evento" required class="form-control" value="{{ old('data_evento') }}">
+        @error('data_evento') <p class="text-danger-emphasis">{{ $message }}</p> @enderror
+        <div class="mb-3"></div>
+        <button class="btn btn-primary">Criar evento</button>
+    </form>
+</section>
 @endsection

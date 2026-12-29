@@ -1,0 +1,26 @@
+body {
+    --bs-secondary-color: #afbbd1;
+    --bs-secondary-rgb: 175,187,209;
+    background: radial-gradient(ellipse at 15% 0, #242746, #0c1120 620px);
+    min-height: 100vh;
+    color: #f6f7ff;
+    overflow-wrap: anywhere;
+}
+.container { max-width: 1080px }
+.navbar { border-bottom: 1px solid #30374d; background: #0d1323 }
+.navbar-brand { font-size: 1.8rem; font-weight: 850; letter-spacing: -.06em }
+.navbar-brand span, .eyebrow { color: #79edd9 }
+.eyebrow { font-size: .78rem; letter-spacing: .13em; font-weight: 700; text-transform: uppercase }
+h1 { font-weight: 750; letter-spacing: -.045em; font-size: clamp(2rem, 4vw, 3.3rem) }
+h2 { font-weight: 680; font-size: 1.25rem }
+.card { background: #161f33; border: 1px solid #303d56; border-radius: 1.1rem; color: inherit }
+.card-body { padding: clamp(1rem, 3vw, 1.65rem) }
+.event-card:hover, .event-card:focus-within { border-color: #a69bff }
+.btn { font-weight: 650; border-radius: .7rem; padding: .6rem 1rem }
+.btn-primary { --bs-btn-bg: #b9afff; --bs-btn-color: #161434; --bs-btn-border-color: transparent;
+    --bs-btn-hover-bg: #d2ccff; --bs-btn-hover-color: #13112c; --bs-btn-hover-border-color: transparent }
+.form-control { background: #0e1627!important; border-color: #485676!important; padding: .8rem; border-radius: .65rem }
+.form-control:focus { box-shadow: 0 0 0 3px #b9afff55 }
+.pagination { flex-wrap: wrap; --bs-pagination-active-bg: #6251be; --bs-pagination-color: #cec8ff }
+.question { border-left: 4px solid #78e6ce }
+.form-shell { max-width: 680px; margin: auto }
