@@ -7,6 +7,11 @@
 <p class="eyebrow">Perguntas da comunidade</p>
 <h1>Eventos</h1>
 <p class="text-secondary mb-4">Escolha uma sala para ler as perguntas ou enviar a sua.</p>
+    <form method="GET" role="search" class="d-flex gap-2 mb-4 flex-wrap">
+        <input class="form-control flex-grow-1 bg-dark text-light" style="flex-basis:12rem" type="search" name="q" value="{{ $busca }}" aria-label="Buscar evento por título" placeholder="Buscar evento por título">
+        <button class="btn btn-primary">Buscar</button>
+        @if($busca !== '')<a class="btn btn-outline-light" href="{{ url()->current() }}">Limpar</a>@endif
+    </form>
 <div class="row g-4">
     @forelse($eventos as $evento)
         <div class="col-md-6">
@@ -23,7 +28,8 @@
             </article>
         </div>
     @empty
-        <p role="status">Ainda não há eventos cadastrados.</p>
+        <p role="status">{{ $busca !== '' ? 'Nenhum evento encontrado. Tente outro título.' : 'Ainda não há eventos cadastrados.' }}</p>
     @endforelse
 </div>
+{{ $eventos->links('pagination::bootstrap-5') }}
 @endsection

@@ -11,22 +11,27 @@ use Illuminate\Support\Facades\Auth;
 
 class EventoController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $eventos = Evento::withCount('perguntas')->latest('id')->get();
-        return view('eventos.index', compact('eventos'));
+        $busca = trim((string) $request->string('q'));
+        $eventos = Evento::withCount('perguntas')
+            ->when($busca !== '', fn ($query) => $query->where('titulo', 'like', '%'.$busca.'%'))
+            ->latest('id')->paginate(12)->withQueryString();
+        return view('eventos.index', compact('eventos', 'busca'));
     }
 
-    public function show($id)
+    public function show(Request $request, $id)
     {
         $evento = Evento::findOrFail($id);
+        $busca = trim((string) $request->string('q'));
         $perguntas = Pergunta::where('evento_id', $evento->id)
+            ->when($busca !== '', fn ($query) => $query->where('texto', 'like', '%'.$busca.'%'))
             ->with('evento')
             ->latest()
             ->orderByDesc('id')
-            ->paginate(10);
+            ->paginate(10)->withQueryString();
 
-        return view('eventos.show', compact('evento', 'perguntas'));
+        return view('eventos.show', compact('evento', 'perguntas', 'busca'));
     }
 
     /**

@@ -21,10 +21,8 @@ php artisan serve
 
 Abra um evento com mais de dez perguntas, avance à segunda página e volte à primeira. Confira o evento, a ordem de criação e se as perguntas não se repetem entre páginas. Em caso de empate de horário, o identificador maior aparece primeiro.
 
-## Evolução do projeto
+## Busca nas salas
 
-Esta versão reúne o código da quinta etapa. As entregas anteriores e o arquivo da sexta etapa permanecem nos repositórios originais.
-
-[Etapa 1](https://github.com/trenkiz17/Sprint-01-tpa) · [Etapa 2](https://github.com/trenkiz17/Sprint-02-tpa) · [Etapa 3](https://github.com/trenkiz17/Sprint-03-tpa) · [Etapa 4](https://github.com/trenkiz17/Sprint-04) · [Etapa 5](https://github.com/trenkiz17/Sprint-05) · [Etapa 6 (ZIP)](https://github.com/trenkiz17/-Sprint-06-Upvotes-Ranking-de-Perguntas-no-Tel-o)
+Pesquise um título na página de eventos ou procure uma palavra nas perguntas de uma sala. O filtro é conservado ao avançar e voltar nas páginas. **Limpar** retorna à lista completa. Cada página mostra até 12 eventos ou 10 perguntas.
 
 [Controlador de eventos](app/Http/Controllers/EventoController.php) · [Página de perguntas](resources/views/eventos/show.blade.php) · [Rotas](routes/web.php)

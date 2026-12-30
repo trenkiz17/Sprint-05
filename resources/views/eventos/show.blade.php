@@ -41,6 +41,11 @@
             <span class="text-secondary small">{{ $perguntas->total() }} no total</span>
         </div>
 
+    <form method="GET" role="search" class="d-flex gap-2 mb-4 flex-wrap">
+        <input class="form-control flex-grow-1 bg-dark text-light" style="flex-basis:12rem" type="search" name="q" value="{{ $busca }}" aria-label="Buscar pergunta nesta sala" placeholder="Buscar pergunta nesta sala">
+        <button class="btn btn-primary">Buscar</button>
+        @if($busca !== '')<a class="btn btn-outline-light" href="{{ url()->current() }}">Limpar</a>@endif
+    </form>
         @forelse($perguntas as $pergunta)
             <div class="card mb-3 shadow-sm question">
                 <div class="card-body">
@@ -63,7 +68,7 @@
             </div>
         @empty
             <div class="alert alert-dark text-center p-4">
-                Nenhuma pergunta enviada ainda. Seja o primeiro!
+                {{ $busca !== '' ? 'Nenhuma pergunta encontrada para essa busca.' : 'Nenhuma pergunta enviada ainda. Seja o primeiro!' }}
             </div>
         @endforelse
 
